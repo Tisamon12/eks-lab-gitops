@@ -1,0 +1,22 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: podinfo
+  namespace: argocd
+spec:
+  project: default
+  source:
+    # Replace with the URL of YOUR public GitHub repo
+    repoURL: https://github.com/Tisamon12/eks-lab-gitops.git
+    targetRevision: main
+    path: apps/podinfo
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: podinfo
+  syncPolicy:
+    # Step 1: manual sync only. In the lab you will add:
+    #   automated:
+    #     prune: true
+    #     selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
